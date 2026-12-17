@@ -60,7 +60,7 @@ const CURRENCY = "د.ل";
 // =====================================================================================================
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const ST = {placed:"تم الطلب",accepted_by_store:"قبله المحل",ready_for_pickup:"جاهز للاستلام",assigned_to_driver:"تم تعيين مندوب",picked_up:"استلمه المندوب",on_the_way:"في الطريق",delivered:"تم التسليم",cancelled:"ملغي",return_requested:"طلب إرجاع"};
+const ST = {placed:"تم الطلب",accepted_by_store:"قبله المتجر",ready_for_pickup:"جاهز للاستلام",assigned_to_driver:"تم تعيين مندوب",picked_up:"استلمه المندوب",on_the_way:"في الطريق",delivered:"تم التسليم",cancelled:"ملغي",return_requested:"طلب إرجاع"};
 const ERR = {
  "Invalid login credentials":"البريد أو كلمة المرور غير صحيحة",
  "Email not confirmed":"لم يتم تأكيد بريدك بعد، افتح الرابط الذي وصلك",
@@ -70,7 +70,7 @@ const ERR = {
  "store not available":"المحل غير متاح الآن",
  "product not available":"أحد المنتجات لم يعد متاحاً",
  "too many pending orders":"عندك طلبات كثيرة بانتظار القبول",
- "cannot order from your own store":"لا يمكنك الطلب من محلك",
+ "cannot order from your own store":"لا يمكنك الطلب من متجرك",
  "already rated":"قيّمت هذا الطلب من قبل",
  "order not delivered":"لا يمكن التقييم قبل تسليم الطلب"};
 const S = {user:null,profile:null,areas:[],tab:"stores",stores:[],store:null,products:[],cart:null,cartArea:"",note:"",fee:null,orders:[]};
@@ -85,7 +85,7 @@ const cartSub = () => S.cart ? Object.values(S.cart.items).reduce((a,i)=>a+i.qty
 const areaOpts = sel => `<option value="">اختر المنطقة</option>` + S.areas.map(a=>`<option value="${esc(a.id)}" ${a.id===sel?"selected":""}>${esc(a.name)}</option>`).join("");
 
 // ---------- الدخول ----------
-function authView(){return `<main class="auth"><h1>أهلاً بك في مُجمع</h1><p class="mut">سجّل الدخول لتتصفح المحلات وتطلب.</p>
+function authView(){return `<main class="auth"><h1>أهلاً بك في مُجمع</h1><p class="mut"> سجّل الدخول للطلب من المتاجر .</p>
 <label>البريد الإلكتروني</label><input id="em" type="email" autocomplete="email">
 <label>كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل">
 <button class="pri" onclick="login()">دخول</button><button onclick="signup()">إنشاء حساب جديد</button></main>`;}
