@@ -15,9 +15,6 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 header{position:sticky;top:0;z-index:5;background:var(--card);color:var(--acc);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;font-weight:700;font-size:24px}
-<a href="index.html">
-<img src="image_63a8e226 (1).jpg" alt="شعار الموقع" width="150">
-</a>
 main{max-width:640px;margin:0 auto;padding:16px}
 h1,h2{margin:0 0 12px;line-height:1.3}
 h2{font-size:20px}
@@ -54,6 +51,11 @@ nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--a
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
+ <header style="text-align:center; padding:10px;">
+    <a href="index.html">
+      <img src="logo.jpg" alt="شعار مجمع" width="120">
+    </a>
+ </header>
 <div id="app"></div>
 <script>
 // ====== الصق هنا المفتاحين من Supabase > Settings > API (anon public فقط، ممنوع service_role) ======
