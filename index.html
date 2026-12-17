@@ -113,7 +113,7 @@ function render(){
   if(!S.user){a.innerHTML=authView();return;}
   const n=cartCount();
   a.innerHTML=`<header>مُجمع</header><main>${view()}</main><nav>`+
-   [["stores","المحلات"],["cart","السلة"+(n?` (${n})`:"")],["orders","طلباتي"],["profile","حسابي"]]
+   [["stores","المتاجر"],["Categories","فئات"],["cart","السلة"+(n?` (${n})`:"")],["orders","طلباتي"],["profile","حسابي"]]
    .map(([k,l])=>`<button class="${S.tab===k?"on":""}" onclick="go('${k}')">${l}</button>`).join("")+`</nav>`;
 }
 function view(){return {stores:storesView,cart:cartView,orders:ordersView,profile:profileView}[S.tab]();}
@@ -141,8 +141,8 @@ async function loadStores(){
 }
 function storesView(){
   if(S.store)return storeView();
-  if(!S.stores.length)return `<h2>المحلات</h2><p class="mut">لا توجد محلات متاحة حالياً.</p>`;
-  return `<h2>المحلات</h2>`+S.stores.map(s=>`<div class="card" onclick="openStore('${esc(s.id)}')"><b>${esc(s.name)}</b><small>${esc(s.areas?.name||"")}${s.rating_count?` · تقييم ${Number(s.rating_avg).toFixed(1)} من ${s.rating_count}`:""}</small>${s.description?`<p>${esc(s.description)}</p>`:""}</div>`).join("");
+  if(!S.stores.length)return `<h2المتاجر</h2><p class="mut">لا توجد متاجر متاحة حالياً.</p>`;
+  return `<h2>المتاجر</h2>`+S.stores.map(s=>`<div class="card" onclick="openStore('${esc(s.id)}')"><b>${esc(s.name)}</b><small>${esc(s.areas?.name||"")}${s.rating_count?` · تقييم ${Number(s.rating_avg).toFixed(1)} من ${s.rating_count}`:""}</small>${s.description?`<p>${esc(s.description)}</p>`:""}</div>`).join("");
 }
 async function openStore(id){
   S.store=S.stores.find(s=>s.id===id);S.products=[];render();
@@ -151,7 +151,7 @@ async function openStore(id){
 }
 function storeView(){
   const head=`<button onclick="go('stores')">رجوع للمحلات</button><h2 style="margin-top:14px">${esc(S.store.name)}</h2>`;
-  if(!S.products.length)return head+`<p class="mut">لا توجد منتجات في هذا المحل بعد.</p>`;
+  if(!S.products.length)return head+`<p class="mut">لا توجد منتجات في هذا المتجر بعد.</p>`;
   return head+S.products.map(p=>{
     const im=[...(p.product_images||[])].sort((a,b)=>a.sort_order-b.sort_order)[0];
     return `<div class="card">${im?`<img class="pimg" loading="lazy" alt="" src="${esc(SUPABASE_URL)}/storage/v1/object/public/product-images/${esc(encodeURI(im.path))}">`:""}
@@ -162,7 +162,7 @@ function storeView(){
 // ---------- السلة والطلب ----------
 function addToCart(pid){
   const p=S.products.find(x=>x.id===pid),s=S.store;
-  if(S.cart&&S.cart.storeId!==s.id){S.cart=null;toast("السلة تقبل منتجات محل واحد، فبدأنا سلة جديدة");}
+  if(S.cart&&S.cart.storeId!==s.id){S.cart=null;toast("السلة تقبل منتجات متجر واحد، فبدأنا سلة جديدة");}
   S.cart=S.cart||{storeId:s.id,storeName:s.name,storeAreaId:s.area_id,items:{}};
   const i=S.cart.items[pid]||(S.cart.items[pid]={name:p.name,price:Number(p.price),qty:0});
   if(i.qty<20)i.qty++;else toast("الحد الأقصى 20 قطعة من المنتج الواحد");
@@ -179,17 +179,17 @@ async function loadFee(first){
   if(S.cart&&S.cartArea){
     const {data}=await sb.from("delivery_prices").select("price").eq("store_area_id",S.cart.storeAreaId).eq("customer_area_id",S.cartArea).maybeSingle();
     S.fee=data?Number(data.price):null;
-    if(!data)toast("هذا المحل لا يوصّل إلى المنطقة المختارة");
+    if(!data)toast("هذا المتجر لا يوصّل إلى المنطقة المختارة");
   }
   render();
 }
 function cartView(){
-  const c=S.cart;if(!c)return `<h2>السلة</h2><p class="mut">سلتك فارغة. اختر محلاً وأضف منتجات.</p>`;
+  const c=S.cart;if(!c)return `<h2>السلة</h2><p class="mut">سلتك فارغة. اختر متجرا وأضف منتجات.</p>`;
   const rows=Object.entries(c.items).map(([id,i])=>`<div class="row"><span>${esc(i.name)}<small>${money(i.price)}</small></span><span class="q"><button onclick="qty('${esc(id)}',-1)" aria-label="أنقص">−</button><b>${i.qty}</b><button onclick="qty('${esc(id)}',1)" aria-label="زِد">+</button></span></div>`).join("");
   const sub=cartSub(),f=S.fee;
   return `<h2>سلتك من ${esc(c.storeName)}</h2><div class="card">${rows}</div>
 <label>منطقة التوصيل</label><select id="ca" onchange="loadFee()">${areaOpts(S.cartArea)}</select>
-<label>ملاحظة للمحل (اختياري)</label><input id="nt" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value">
+<label>ملاحظة للمتجر (اختياري)</label><input id="nt" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value">
 <div class="card" style="margin-top:14px"><div class="sum" style="border:0"><span>المنتجات</span><b>${money(sub)}</b></div>
 <div class="sum"><span>التوصيل</span><b>${f==null?"—":money(f)}</b></div>
 <div class="sum tot"><span>الإجمالي</span><b>${f==null?"—":money(sub+f)}</b></div></div>
@@ -213,13 +213,13 @@ function ordersView(){
   return `<h2>طلباتي</h2>`+S.orders.map(o=>{
     const code=[].concat(o.order_delivery_codes||[])[0]?.code;
     const live=!["delivered","cancelled","return_requested"].includes(o.status);
-    return `<div class="card"><div class="row"><b>${esc(o.stores?.name||"محل")}</b><span class="tag">${esc(ST[o.status]||o.status)}</span></div>
+    return `<div class="card"><div class="row"><b>${esc(o.stores?.name||"متجر")}</b><span class="tag">${esc(ST[o.status]||o.status)}</span></div>
     <small>${esc(new Date(o.created_at).toLocaleString("ar"))}</small>
     <p>${o.order_items.map(i=>esc(i.product_name)+" × "+i.quantity).join("، ")}</p>
     <div class="sum tot"><span>الإجمالي</span><b>${money(o.total)}</b></div>`
     +(live&&code?`<div class="code">كود التسليم، أعطه للمندوب عند استلام الطلب<b>${esc(code)}</b></div>`:"")
     +(o.status==="placed"?`<button onclick="cancelOrder('${esc(o.id)}')">إلغاء الطلب</button>`:"")
-    +(o.status==="delivered"?`<label>قيّم المحل</label><select id="r_${esc(o.id)}"><option value="5">5 ممتاز</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1 سيئ</option></select><input id="c_${esc(o.id)}" maxlength="500" placeholder="تعليق (اختياري)"><button onclick="rate('${esc(o.id)}')">إرسال التقييم</button>`:"")
+    +(o.status==="delivered"?`<label>قيّم المتجر</label><select id="r_${esc(o.id)}"><option value="5">5 ممتاز</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1 سيئ</option></select><input id="c_${esc(o.id)}" maxlength="500" placeholder="تعليق (اختياري)"><button onclick="rate('${esc(o.id)}')">إرسال التقييم</button>`:"")
     +`</div>`;}).join("");
 }
 async function cancelOrder(id){
