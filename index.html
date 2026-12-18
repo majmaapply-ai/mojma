@@ -57,8 +57,9 @@ nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--a
       <img src="logo.jpg" alt="شعار مجمع" width="120">
     </a>
  </header>
+<div id="categories-list"></div>
 <div id="app"></div>
-<script>
+</sicrept>
 // ====== الصق هنا المفتاحين من Supabase > Settings > API (anon public فقط، ممنوع service_role) ======
 const SUPABASE_URL = "https://lbuexgmpfwkfvgthwwox.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_AWWUUIroYXmYBNkNn33K2g_U3Ax4ofI";
@@ -335,7 +336,6 @@ async function rate(id){
     if (show && !loaded && !loading && Date.now() - lastTry > 4000) load();
   }, 300);
 })();
-</script>
-<script src="categories.js"></script>
+       
 </body>
 </html>
