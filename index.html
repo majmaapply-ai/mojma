@@ -168,13 +168,12 @@ function storeView(){
  
 // ---------- الفئات ----------
  const box = document.getElementById('categories-list');
-  if (box && data) {
-    box.innerHTML = data.map(cat => `
-      <div style="display:inline-block; padding:8px 16px; margin:5px; background:#059669; border-radius:8px;">
-        ${cat.name}
-<div id="categories-list" class="categories-container"></div>
-      </div>
-    `).join('');
+ if (box && data) {
+ box.innerHTML = data.map(cat => `
+ ${cat.name}
+ <div id="categories-list" class="categories-container">
+ </div>
+ `).join('');
   }
 }
 loadCategories();
