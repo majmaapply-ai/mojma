@@ -95,8 +95,8 @@ nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--a
 <div id="app"></div>
 <script>
 // ====== الصق هنا المفتاحين من Supabase > Settings > API (anon public فقط، ممنوع service_role) ======
-const SUPABASE_URL = (window.APP_CONFIG||{}).url || "https://lbuexgmpfwkfvgthwwox.supabase.co";
-const SUPABASE_ANON_KEY = (window.APP_CONFIG||{}).key || "sb_publishable_AWWUUIroYXmYBNkNn33K2g_U3Ax4ofI";
+const SUPABASE_URL = (window.APP_CONFIG||{"https://lbuexgmpfwkfvgthwwox.supabase.co"}).url || "https://lbuexgmpfwkfvgthwwox.supabase.co";
+const SUPABASE_ANON_KEY = (window.APP_CONFIG||{"sb_publishable_AWWUUIroYXmYBNkNn33K2g_U3Ax4ofI"}).key || "sb_publishable_AWWUUIroYXmYBNkNn33K2g_U3Ax4ofI";
 const CURRENCY = "د.ل";
 const MAP_CENTER = [32.8872, 13.1913]; // مركز الخريطة الافتراضي (الزاوية)، غيّره لمدينتك
 // =====================================================================================================
