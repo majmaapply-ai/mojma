@@ -58,18 +58,6 @@ nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--a
     </a>
  </header>
 <div id="app"></div>
-<div id="categories-list" class="categories-container"></div>
-<!-- الفئات حتنضاف هنا تلقائياً -->
- const box = document.getElementById('categories-list');
-  if (box && data) {
-    box.innerHTML = data.map(cat => `
-      <div style="display:inline-block; padding:8px 16px; margin:5px; background:#059669; border-radius:8px;">
-        ${cat.name}
-      </div>
-    `).join('');
-  }
-}
-loadCategories();
 </div>
  
 <script>
@@ -154,7 +142,7 @@ async function saveProfile(){
   S.profile={...S.profile,full_name,phone,area_id};toast("تم حفظ بياناتك");go("stores");
 }
 
-// ---------- المحلات والمنتجات ----------
+// ---------- المتاجر والمنتجات ----------
 async function loadStores(){
   const {data,error}=await sb.from("stores").select("id,name,description,rating_avg,rating_count,area_id,areas(name)").eq("status","approved").order("name");
   if(error)toast(msg(error));S.stores=data||[];
@@ -177,7 +165,19 @@ function storeView(){
     return `<div class="card">${im?`<img class="pimg" loading="lazy" alt="" src="${esc(SUPABASE_URL)}/storage/v1/object/public/product-images/${esc(encodeURI(im.path))}">`:""}
     <div class="row"><b>${esc(p.name)}</b><b>${money(p.price)}</b></div>${p.description?`<p class="mut">${esc(p.description)}</p>`:""}
     <small>${p.returnable?"قابل للإرجاع":"غير قابل للإرجاع"}</small><button class="pri" onclick="addToCart('${esc(p.id)}')">أضف إلى السلة</button></div>`;}).join("");
+ 
+// ---------- الفئات ----------
+ const box = document.getElementById('categories-list');
+  if (box && data) {
+    box.innerHTML = data.map(cat => `
+      <div style="display:inline-block; padding:8px 16px; margin:5px; background:#059669; border-radius:8px;">
+        ${cat.name}
+<div id="categories-list" class="categories-container"></div>
+      </div>
+    `).join('');
+  }
 }
+loadCategories();
 
 // ---------- السلة والطلب ----------
 function addToCart(pid){
