@@ -165,18 +165,6 @@ function storeView(){
     return `<div class="card">${im?`<img class="pimg" loading="lazy" alt="" src="${esc(SUPABASE_URL)}/storage/v1/object/public/product-images/${esc(encodeURI(im.path))}">`:""}
     <div class="row"><b>${esc(p.name)}</b><b>${money(p.price)}</b></div>${p.description?`<p class="mut">${esc(p.description)}</p>`:""}
     <small>${p.returnable?"قابل للإرجاع":"غير قابل للإرجاع"}</small><button class="pri" onclick="addToCart('${esc(p.id)}')">أضف إلى السلة</button></div>`;}).join("");
- 
-// ---------- الفئات ----------
- const box = document.getElementById('categories-list');
-  if (box && data) {
-   box.innerHTML = data.map(cat => `
-    ${cat.name}
-    <div id="categories-list" class="categories-container" 
-    </div>
-   `).join('');
-  }
-}
-loadCategories();
 
 // ---------- السلة والطلب ----------
 function addToCart(pid){
