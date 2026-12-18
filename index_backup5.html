@@ -95,10 +95,10 @@ nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--a
 <div id="app"></div>
 <script>
 // ====== الصق هنا المفتاحين من Supabase > Settings > API (anon public فقط، ممنوع service_role) ======
-const SUPABASE_URL = (window.APP_CONFIG||{}).url || "ضع-الرابط-هنا";
-const SUPABASE_ANON_KEY = (window.APP_CONFIG||{}).key || "ضع-المفتاح-هنا";
+const SUPABASE_URL = (window.APP_CONFIG||{}).url || "https://lbuexgmpfwkfvgthwwox.supabase.co";
+const SUPABASE_ANON_KEY = (window.APP_CONFIG||{}).key || "sb_publishable_AWWUUIroYXmYBNkNn33K2g_U3Ax4ofI";
 const CURRENCY = "د.ل";
-const MAP_CENTER = [32.8872, 13.1913]; // مركز الخريطة الافتراضي (طرابلس)، غيّره لمدينتك
+const MAP_CENTER = [32.8872, 13.1913]; // مركز الخريطة الافتراضي (الزاوية)، غيّره لمدينتك
 // =====================================================================================================
 
 const TH={auto:"📱 تلقائي",light:"☀️ فاتح",dark:"🌙 داكن"};
@@ -106,7 +106,7 @@ function getTheme(){try{return localStorage.getItem("mjm_theme")||"auto";}catch(
 function applyTheme(){const t=getTheme(),r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const b=document.getElementById("th");if(b)b.textContent=TH[t];}
 function cycleTheme(){const o=["auto","light","dark"],n=o[(o.indexOf(getTheme())+1)%3];try{localStorage.setItem("mjm_theme",n);}catch(e){}applyTheme();toast("الوضع: "+TH[n]);}
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const ST = {placed:"تم الطلب",accepted_by_store:"قبله المحل",ready_for_pickup:"جاهز للاستلام",assigned_to_driver:"تم تعيين مندوب",picked_up:"استلمه المندوب",on_the_way:"في الطريق",delivered:"تم التسليم",cancelled:"ملغي",return_requested:"طلب إرجاع"};
+const ST = {placed:"تم الطلب",accepted_by_store:"قبله المتجر",ready_for_pickup:"جاه0ز للاستلام",assigned_to_driver:"تم تعيين مندوب",picked_up:"استلمه المندوب",on_the_way:"في الطريق",delivered:"تم التسليم",cancelled:"ملغي",return_requested:"طلب إرجاع"};
 const ERR = {
  "Invalid login credentials":"البريد أو كلمة المرور غير صحيحة",
  "Anonymous sign-ins are disabled":"اكتب البريد وكلمة المرور أولاً",
@@ -119,11 +119,11 @@ const ERR = {
  "Email not confirmed":"لم يتم تأكيد بريدك بعد، افتح الرابط الذي وصلك",
  "User already registered":"هذا البريد مسجّل من قبل، سجّل الدخول",
  "complete your profile first":"أكمل اسمك ورقم هاتفك من تبويب حسابي أولاً",
- "store does not deliver to this area":"هذا المحل لا يوصّل إلى منطقتك",
- "store not available":"المحل غير متاح الآن",
+ "store does not deliver to this area":"هذا المتجر لا يوصّل إلى منطقتك",
+ "store not available":"المتجر غير متاح الآن",
  "product not available":"أحد المنتجات لم يعد متاحاً",
  "too many pending orders":"عندك طلبات كثيرة بانتظار القبول",
- "cannot order from your own store":"لا يمكنك الطلب من محلك",
+ "cannot order from your own store":"لا يمكنك الطلب من متجرك",
  "already rated":"قيّمت هذا الطلب من قبل",
  "order not delivered":"لا يمكن التقييم قبل تسليم الطلب"};
 const S = {user:null,profile:null,areas:[],view:"welcome",cats:[],q:"",pq:"",cat:"",addrs:[],addrSel:"",adm:{apps:[],stores:[],cos:[]},docs:{},notes:{},notice:"",email:"",intent:null,guest:false,roles:[],app:null,myStore:null,sOrders:[],sProds:[],sItems:{},avail:[],mine:[],cust:{},co:null,tab:"stores",stores:[],store:null,products:[],cart:null,cartArea:"",note:"",fee:null,orders:[]};
@@ -138,7 +138,7 @@ const cartSub = () => S.cart ? Object.values(S.cart.items).reduce((a,i)=>a+i.qty
 const areaOpts = sel => `<option value="">اختر المنطقة</option>` + S.areas.map(a=>`<option value="${esc(a.id)}" ${a.id===sel?"selected":""}>${esc(a.name)}</option>`).join("");
 
 // ---------- الدخول ----------
-const ROLES={customer:["زبون","تصفح المحلات واطلب"],store:["متجر","اعرض منتجاتك واستقبل الطلبات"],delivery:["سائق / شركة توصيل","استلم الطلبات وأوصلها"]};
+const ROLES={customer:["زبون","تصفح المتاجر واطلب"],store:["متجر","اعرض منتجاتك واستقبل الطلبات"],delivery:["سائق / شركة توصيل","استلم الطلبات وأوصلها"]};
 function welcomeView(){return `<main class="auth"><h1>مُجمع</h1><p class="mut">اختر كيف تريد الدخول</p>`+Object.entries(ROLES).map(([k,[t,d]])=>`<button class="role" onclick="pick('${k}')"><b>${t}</b><small>${d}</small></button>`).join("")+`<button class="role" onclick="guest()"><b>ضيف</b><small>تصفح المحلات بدون حساب</small></button><button class="link" style="margin-top:16px" onclick="pick('admin')">دخول الإدارة</button></main>`;}
 function pick(k){S.intent=k;S.notice="";S.view="auth";render();}
 function guest(){S.guest=true;S.intent="customer";S.view="app";go("stores");}
@@ -183,7 +183,7 @@ function render(){
   const a=$("app");
   if(S.view!=="app"){a.innerHTML=S.view==="auth"?authView():welcomeView();return;}
   const n=cartCount(),pk=S.user?partnerKind():null;
-  const tabs=[["stores","المحلات"],["cart","السلة"+(n?` (${n})`:"")]].concat(S.user?[["orders","طلباتي"]].concat(pk?[["partner",pk==="store"?"متجري":"التوصيل"]]:[]).concat(isAdmin()?[["admin","الإدارة"]]:[]).concat([["profile","حسابي"]]):[["login","دخول"]]);
+  const tabs=[["stores","المتاجر"],["cart","السلة"+(n?` (${n})`:"")]].concat(S.user?[["orders","طلباتي"]].concat(pk?[["partner",pk==="store"?"متجري":"التوصيل"]]:[]).concat(isAdmin()?[["admin","الإدارة"]]:[]).concat([["profile","حسابي"]]):[["login","دخول"]]);
   const y=window.scrollY;
   a.innerHTML=`<header>مُجمع</header><main>${view()}</main><nav>`+tabs.map(([k,l])=>`<button class="${S.tab===k?"on":""}" onclick="go('${k}')">${l}</button>`).join("")+`</nav>`;
   window.scrollTo(0,y);
@@ -227,7 +227,7 @@ function cartBar(){const n=cartCount();return n?`<div style="height:64px"></div>
 function storesView(){
   if(S.store)return storeView();
   const nm=(S.profile?.full_name||"").trim().split(" ")[0];
-  return `<div class="hero"><h2>أهلاً${nm?"، "+esc(nm):""}</h2><p>ماذا تريد أن تطلب اليوم؟</p><input id="sq" type="search" placeholder="ابحث عن محل" value="${esc(S.q||"")}" oninput="searchStores(this.value)"></div><div id="slist">${storeCards()}</div>${cartBar()}`;
+  return `<div class="hero"><h2>أهلاً${nm?"، "+esc(nm):""}</h2><p>ماذا تريد أن تطلب اليوم؟</p><input id="sq" type="search" placeholder=" ابحث عن متجر " value="${esc(S.q||"")}" oninput="searchStores(this.value)"></div><div id="slist">${storeCards()}</div>${cartBar()}`;
 }
 async function openStore(id){
   S.store=S.stores.find(s=>s.id===id);S.products=[];S.pq="";S.cat="";window.scrollTo(0,0);render();
@@ -252,7 +252,7 @@ function storeView(){
   const s=S.store;
   return `<button class="link" onclick="go('stores')">رجوع للمحلات</button>
 <div class="shead">${logoHtml(s,true)}<div><h2>${esc(s.name)}</h2><small>${esc(s.areas?.name||"")}</small>${rateHtml(s)}${s.description?`<p>${esc(s.description)}</p>`:""}</div></div>
-<input id="pq" type="search" placeholder="ابحث في منتجات المحل" value="${esc(S.pq||"")}" oninput="searchProds(this.value)"><div id="cats" style="margin-top:10px">${catChips()}</div>
+<input id="pq" type="search" placeholder="ابحث في منتجات المتجر" value="${esc(S.pq||"")}" oninput="searchProds(this.value)"><div id="cats" style="margin-top:10px">${catChips()}</div>
 <div id="plist" class="pgrid">${productGrid()}</div>${cartBar()}`;
 }
 
@@ -276,7 +276,7 @@ async function loadFee(first){
   if(S.cart&&S.cartArea){
     const {data}=await sb.from("delivery_prices").select("price").eq("store_area_id",S.cart.storeAreaId).eq("customer_area_id",S.cartArea).maybeSingle();
     S.fee=data?Number(data.price):null;
-    if(!data)toast("هذا المحل لا يوصّل إلى المنطقة المختارة");
+    if(!data)toast("هذا المتجر لا يوصّل إلى المنطقة المختارة");
   }
   render();
 }
@@ -287,7 +287,7 @@ function cartView(){
   return `<h2>سلتك من ${esc(c.storeName)}</h2><div class="card">${rows}</div>
 ${S.user?`<label>موقع التوصيل</label><select id="ad" onchange="selAddr(this.value)"><option value="">اختر عنواناً محفوظاً</option>${S.addrs.map(a=>`<option value="${esc(a.id)}" ${a.id===S.addrSel?"selected":""}>${esc(a.label)}</option>`).join("")}</select><button onclick="openMap()">📍 حدد موقعاً جديداً على الخريطة</button>`:""}
 <label>منطقة التوصيل</label><select id="ca" onchange="loadFee()">${areaOpts(S.cartArea)}</select>
-<label>ملاحظة للمحل (اختياري)</label><input id="nt" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value">
+<label>ملاحظة للمتجر (اختياري)</label><input id="nt" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value">
 <div class="card" style="margin-top:14px"><div class="sum" style="border:0"><span>المنتجات</span><b>${money(sub)}</b></div>
 <div class="sum"><span>التوصيل</span><b>${f==null?"—":money(f)}</b></div>
 <div class="sum tot"><span>الإجمالي</span><b>${f==null?"—":money(sub+f)}</b></div></div>
