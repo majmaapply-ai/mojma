@@ -58,9 +58,9 @@ nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 0 -3px 0 var(--a
     </a>
  </header>
 <div id="app"></div>
-<div id="فئات" class="فئات-container">
-  <!-- الفئات حتنضاف هنا تلقائياً -->
- </div>
+<div id="categories-list" class="categories-container"></div>
+<!-- الفئات حتنضاف هنا تلقائياً -->
+</div>
  
 <script>
 // ====== الصق هنا المفتاحين من Supabase > Settings > API (anon public فقط، ممنوع service_role) ======
@@ -240,6 +240,25 @@ async function rate(id){
   const {error}=await sb.rpc("submit_rating",{p_order_id:id,p_store_rating:Number($("r_"+id).value),p_store_comment:($("c_"+id).value||"").trim()||null});
   if(error)return toast(msg(error));toast("شكراً لتقييمك");
 }
+ async function loadCategories() {
+  const { data, error } = await sb.from('categories').select('*');
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  const box = document.getElementById('categories-list');
+  if (box && data) {
+    box.innerHTML = data.map(cat => `
+      <div style="display:inline-block; padding:8px 16px; margin:5px; background:#eee; border-radius:8px;">
+        ${cat.name}
+      </div>
+    `).join('');
+  }
+}
+
+loadCategories();
 </script>
 </body>
 </html>
