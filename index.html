@@ -15,7 +15,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 header{position:sticky;top:0;z-index:5;background:var(--card);color:var(--acc);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;font-weight:700;font-size:24px}header img{filter:brightness(1.3) saturate(2.5) contrast(1.2)}
-header img{filter:brightness(0.5) saturate(2.5) contrast(1.2)}
+header img{filter:brightness(1.2) saturate(1.4) contrast(0.9)}
 main{max-width:640px;margin:0 auto;padding:16px}
 h1,h2{margin:0 0 12px;line-height:1.3}
 h2{font-size:20px}
@@ -236,81 +236,6 @@ async function rate(id){
   const {error}=await sb.rpc("submit_rating",{p_order_id:id,p_store_rating:Number($("r_"+id).value),p_store_comment:($("c_"+id).value||"").trim()||null});
   if(error)return toast(msg(error));toast("شكراً لتقييمك");
 }
-
- (function () {
-  var box = document.getElementById("categories-list");
-  if (!box) return;
-
-  var css = document.createElement("style");
-  css.textContent =
-    '#categories-list{display:none;padding:12px 16px 96px}' +
-    '#categories-list .cat{background:#16211d;border:1px solid #26342e;border-radius:14px;margin:10px 0;overflow:hidden}' +
-    '#categories-list .cat>button{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;background:none;border:0;color:#e8f0ec;font:inherit;font-size:17px;font-weight:700;cursor:pointer}' +
-    '#categories-list .cat>button span{color:#9caba4;font-size:13px;font-weight:400}' +
-    '#categories-list .subs{display:none;flex-wrap:wrap;gap:8px;padding:4px 12px 14px}' +
-    '#categories-list .cat.open .subs{display:flex}' +
-    '#categories-list .sub{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #2c3d36;background:#0f1513;color:#e8f0ec;font:inherit;cursor:pointer}' +
-    '#categories-list .sub.on{background:#10b982;border-color:#10b982;color:#06251a;font-weight:700}' +
-    '#categories-list .cat-empty{color:#9caba4;padding:12px 4px}' +
-    'header img[alt="شعار مجمع"]{filter:hue-rotate(28deg) saturate(.9) brightness(.8);mix-blend-mode:lighten}';
-  document.head.appendChild(css);
-
-  var loaded = false, loading = false, lastTry = 0;
-
-  function getClient() {
-    if (typeof sb !== "undefined") return sb;
-    if (typeof supabase !== "undefined" && typeof SUPABASE_URL !== "undefined") {
-      return supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    }
-    return null;
-  }
-
-  function e(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-
-  function render(rows) {
-    var parents = rows.filter(function (r) { return !r.parent_id; });
-    var kids = {};
-    rows.forEach(function (r) {
-      if (r.parent_id) { (kids[r.parent_id] = kids[r.parent_id] || []).push(r); }
-    });
-    if (!parents.length) {
-      box.innerHTML = '<p class="cat-empty">لا توجد فئات بعد.</p>';
-      return;
-    }
-    box.innerHTML = parents.map(function (p) {
-      var ch = kids[p.id] || [];
-      return '<div class="cat"><button type="button" aria-expanded="false"><b>' + e(p.name) + '</b><span>' +
-        (ch.length ? ch.length + " ▾" : "") + '</span></button><div class="subs">' +
-        ch.map(function (c) {
-          return '<button type="button" class="sub" data-id="' + e(c.id) + '" data-name="' + e(c.name) + '">' + e(c.name) + '</button>';
-        }).join("") + '</div></div>';
-    }).join("");
-  }
-
-  box.addEventListener("click", function (ev) {
-    var head = ev.target.closest(".cat > button");
-    if (head) {
-      var open = head.parentNode.classList.toggle("open");
-      head.setAttribute("aria-expanded", open ? "true" : "false");
-      return;
-    }
-    var sub = ev.target.closest(".sub");
-    if (sub) {
-      box.querySelectorAll(".sub.on").forEach(function (x) { x.classList.remove("on"); });
-      sub.classList.add("on");
-      window.SELECTED_CATEGORY = { id: sub.dataset.id, name: sub.dataset.name };
-      document.dispatchEvent(new CustomEvent("category-selected", { detail: window.SELECTED_CATEGORY }));
-      if (typeof toast === "function") toast("الفئة: " + sub.dataset.name);
-    }
-  });
-
-  async function load() {
-    loading = true;
-    lastTry = Date.now();
-    var c = getClient();
-    if (!c) {
-      box.innerHTML = '<p
+</script>
+</body>
+</html>
