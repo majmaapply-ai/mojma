@@ -115,7 +115,7 @@ const SUPABASE_ANON_KEY = /^(sb_publishable_|eyJ)/.test(CFG.key||"") ? CFG.key :
 const CURRENCY = "د.ل";
 const SUPPORT_WA = ""; // رقم واتساب الدعم مع رمز الدولة بدون + (مثال: 2189XXXXXXXX). اتركه فارغاً الآن
 const MAP_CENTER = [32.7571, 12.7278]; // مركز الخريطة الافتراضي [خط العرض, خط الطول] (الزاوية)، غيّره لمدينتك
-const MAPBOX_TOKEN = (CFG.mapbox||"").trim() || "ضع_مفتاح_MAPBOX_هنا"; // مفتاح Mapbox العام فقط (يبدأ بـ pk.) أو ضعه في config.js باسم mapbox
+const MAPBOX_TOKEN = (CFG.mapbox||"").trim() || "pk.eyJ1IjoibWFqbWFhcHBseS1haSIsImEiOiJjbXh1OWhtN3owZXpyMzBzYWtlbWwwMWFrIn0.EQc11E2Y9qfVYWSQfsWCtQ"; // مفتاح Mapbox العام فقط (يبدأ بـ pk.) أو ضعه في config.js باسم mapbox
 const MAPBOX_OK = /^pk\./.test(MAPBOX_TOKEN);
 // =====================================================================================================
 
